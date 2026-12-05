@@ -51,7 +51,8 @@ export function calculateNextDueDate(rule: RecurringTransaction): number {
   if (!rule.periodicityDays || rule.periodicityDays <= 0) {
     return rule.startDate || Date.now();
   }
-  if (!rule.lastGeneratedDate) {
+  const startDay = new Date(rule.startDate).setHours(0, 0, 0, 0);
+  if (!rule.lastGeneratedDate || rule.lastGeneratedDate < startDay) {
     return rule.startDate;
   }
   return getNextPeriodDate(rule.lastGeneratedDate, rule.periodicityDays);
@@ -90,17 +91,9 @@ export function generateDueTransactions(
       })
   );
 
-  const hasOccurrences = existingDates.size > 0;
-
-  // Candidate start date:
-  // If occurrences exist and startDate is at or after lastGeneratedDate,
-  // we can fast-forward from getNextPeriodDate(rule.lastGeneratedDate).
-  // Otherwise (new rule, no occurrences yet, or startDate moved backwards into the past),
-  // start from rule.startDate to generate all due/missing occurrences!
+  // Use the current start date to anchor the schedule, including after an edit.
+  // Existing transactions prevent duplicates while allowing missing occurrences to be filled.
   let candidateDate = rule.startDate;
-  if (rule.lastGeneratedDate && hasOccurrences && rule.startDate >= rule.lastGeneratedDate) {
-    candidateDate = getNextPeriodDate(rule.lastGeneratedDate, rule.periodicityDays);
-  }
 
   // Ensure cutoff includes the entire current calendar day of upToDate (23:59:59.999 local time)
   // so any transaction due today (regardless of hour created or timezone) is generated!

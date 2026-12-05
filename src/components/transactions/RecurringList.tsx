@@ -178,12 +178,11 @@ export function RecurringList({
             {/* Bottom Row: Consistently Aligned Properties Shelf */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-black/[0.02] dark:bg-white/[0.02] p-2.5 rounded-xl border border-ui-border">
               {/* Schedule Column */}
-              <div className="flex items-center gap-2 text-[11px] text-foreground/70 min-w-0">
-                <Calendar size={13} className="opacity-40 shrink-0" />
-                <div className="flex items-center gap-1.5 truncate">
+              <div className="flex items-start gap-2 text-[11px] text-foreground/70 min-w-0">
+                <Calendar size={13} className="mt-px opacity-40 shrink-0" />
+                <div className="grid grid-cols-2 items-baseline gap-x-1.5 gap-y-0.5">
                   <span className="ui-section-title opacity-40 text-[9px] font-bold uppercase tracking-wider">Start:</span>
                   <span className="font-medium">{formatDate(rule.startDate)}</span>
-                  <span className="opacity-30 mx-0.5">|</span>
                   <span className="ui-section-title opacity-40 text-[9px] font-bold uppercase tracking-wider">Next:</span>
                   <strong className="font-bold text-foreground">{formatDate(nextDueDate)}</strong>
                 </div>

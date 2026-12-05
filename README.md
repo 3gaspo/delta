@@ -126,6 +126,8 @@ Les catégories et tags par défaut sont ajoutés au premier lancement du compte
 
 Les récurrences génèrent toutes les échéances dues depuis leur date initiale jusqu'à la fin du jour courant, sans plafond total de 500. Les écritures Firebase sont fractionnées en lots techniques, sans tronquer le rattrapage ; leurs identifiants stables permettent de reprendre après un échec sans doublon.
 
+Après un report du départ d’une récurrence, les écritures existantes restent dans l’historique. La nouvelle date de départ fixe le début des écritures à générer, de la prochaine échéance affichée et de la projection.
+
 ## Interface partagée
 
 L’application utilise `@3gaspo/app-ui`, actuellement en version 0.1.23, pour la navigation, les titres, dialogues, formulaires, commandes, retours d’état et formats visibles. Inter et Source Sans 3 sont hébergées avec l’application. Source Sans 3 sert au titre portant le nom de l’app, et Inter au reste de l’interface. Les dates affichées utilisent `en-GB` et les heures le format 24 h ; les formats de stockage et d’export restent propres à l’application.

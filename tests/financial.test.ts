@@ -6,7 +6,7 @@ import {
   getAccountBalance, getMyAccountBalance, getMyTransactionAmount, getStatsAggregation,
   computeAccountCashflowAlert,
 } from '../src/utils/financial';
-import { generateDueTransactions, sortRecurringByNextDate } from '../src/utils/recurring';
+import { calculateNextDueDate, generateDueTransactions, sortRecurringByNextDate } from '../src/utils/recurring';
 import { splitGroupTotal } from '../src/utils/groupExpenses';
 import { normalizeDebtAccount } from '../src/utils/financial';
 
@@ -162,4 +162,23 @@ test('recurrences generate all due days beyond 500, remain idempotent and refill
 test('recurrence progress rejects invalid intervals instead of looping indefinitely', () => {
   assert.throws(() => generateDueTransactions(rule({ periodicityDays: Infinity })), /Invalid recurrence/);
   assert.throws(() => generateDueTransactions(rule({ periodicityDays: Number.MAX_VALUE, startDate: date(1, 1) }), date(1, 3)), /advance/);
+});
+
+test('moving a recurrence start uses the new date for generation and cashflow projections', () => {
+  const weekly = rule({ accountId: personal.id, startDate: date(12, 1), periodicityDays: 7 });
+  const first = generateDueTransactions(weekly, date(12, 1, 12));
+  assert.deepEqual(first.newTransactions.map(transaction => transaction.date), [date(12, 1)]);
+
+  const rescheduled = { ...weekly, startDate: date(12, 20), lastGeneratedDate: first.updatedLastGeneratedDate };
+  const nextJanuary = new Date(2027, 0, 3).getTime();
+  assert.equal(calculateNextDueDate(rescheduled), date(12, 20));
+  assert.deepEqual(generateDueTransactions(rescheduled, date(12, 19, 12), first.newTransactions).newTransactions, []);
+  const cashflow = computeAccountCashflowAlert(personal, first.newTransactions, [rescheduled], 30, date(12, 5, 12));
+  assert.deepEqual(cashflow.sequence.map(step => step.date), [date(12, 20), date(12, 27), nextJanuary]);
+
+  const resumed = generateDueTransactions(rescheduled, date(12, 27, 12), first.newTransactions);
+  assert.deepEqual(resumed.newTransactions.map(transaction => transaction.date), [date(12, 20), date(12, 27)]);
+  const saved = { ...rescheduled, lastGeneratedDate: resumed.updatedLastGeneratedDate };
+  assert.equal(calculateNextDueDate(saved), nextJanuary);
+  assert.deepEqual(generateDueTransactions(saved, date(12, 27, 12), [...first.newTransactions, ...resumed.newTransactions]).newTransactions, []);
 });
