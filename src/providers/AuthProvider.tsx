@@ -1,4 +1,5 @@
 import { appStorage, guestUser, isGuestSession } from '@3gaspo/app-ui/guestSession';
+import { clearAccountOnboarding, startAccountOnboarding } from '@3gaspo/app-ui/accountOnboarding';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { auth, firebaseReady } from '../lib/firebase';
 import { 
@@ -80,11 +81,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUp = async (email: string, password: string) => {
     if (firebaseReady && auth) {
-      await createUserWithEmailAndPassword(auth, email, password);
+      const { user } = await createUserWithEmailAndPassword(auth, email, password);
+      startAccountOnboarding(user.uid);
     } else {
       const mockUser = { uid: 'mock-user-' + Date.now(), email };
       appStorage.removeItem('delta_local_user_signed_out');
       appStorage.setItem('delta_local_user', JSON.stringify(mockUser));
+      startAccountOnboarding(mockUser.uid);
       setUser(mockUser);
     }
   };
@@ -97,6 +100,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       appStorage.setItem('delta_local_user_signed_out', 'true');
       setUser(null);
     }
+    clearAccountOnboarding();
   };
 
   return (

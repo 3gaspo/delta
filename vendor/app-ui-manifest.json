@@ -1,12 +1,13 @@
 {
-  "version": "0.1.23",
-  "sourceHash": "2b8446d8379100fdedd0d25f14cbbff84164c58623bcb1569c2e6ea9b2104765",
-  "fileName": "3gaspo-app-ui-0.1.23.tgz",
-  "integrity": "sha512-Sm/J4+aM9AX0lkzdOgjXhhC2NLcIs/TIodvrxXwKR1TT0gW8QyYtcSMCDffZ+9rdfcmXtPo81Pixaw21VYeA2g==",
+  "version": "0.1.25",
+  "sourceHash": "710dbe35d1727c351b2346aad14bea06ce4c884e254b2fa92fed30ad5c154c62",
+  "fileName": "3gaspo-app-ui-0.1.25.tgz",
+  "integrity": "sha512-C7pxHnSouWOUxcIbPLoM/H3aupLaWC/CmVfQTHxAfE9OZZqvhDCvt474WkFqq/DxK1kIx4mNqT44BNBpbpOBCQ==",
   "files": {
+    "src/accountOnboarding.ts": "c7b04f932188e68f34e9bb370741827949fea470762ae471d238bc3f0d15a68b",
     "src/ActionButton.tsx": "81a1321f0a130396be81b91813a1a205ea1fd0b3413082a2039e899c0642e9eb",
     "src/ActionMenu.tsx": "4b3bdd5096b83181ed106a9665bad5aa26b3787b0869e816318939ded4f7a396",
-    "src/AuthForm.tsx": "c79e85c0876ad97aa3bfad28010e7cbea9fb3b6100172a189afd52702bbf9690",
+    "src/AuthForm.tsx": "f95a9de331fc121280c73675fe4b77b3c415120776f7a78d17786e085e9b3990",
     "src/AuthShell.tsx": "ab50c5705b64a30b8809538fbdab008e443de0f336164c09397b36a2dbcffc41",
     "src/BottomNavigation.tsx": "73d4369d4a8655fcdd92a52317d0160b71e12612b41cebb1caf315ec9300bfff",
     "src/CalendarHeader.tsx": "f8d9245f19e5673a9d82ca905b4ba5aa59957908f981dd7734d8816744bb59f7",
@@ -41,10 +42,10 @@
     "src/styles/theme.css": "f181d873e3120b552156507133c610bc5ccf7449833b3e9edab626ac30f6f3e8",
     "src/styles/tools.css": "bcde49261be808e570e6f8f5be7506ea8667cbbe0f359cf540f6499db68c67bd",
     "src/themePreference.ts": "e77642ff0dfee7ce845bdbec4a90f8c8cda457808f5752022ad22bfdc6afe050",
-    "src/Tutorial.tsx": "0c770787331bac98ea89c477e13650ad992dde21695031d3f5866d8029a27df0",
+    "src/Tutorial.tsx": "5fc432e292cfdf63d8341a1789b7f1d4a09b75e7cba164724a0e309d27872748",
     "src/useLocalDay.tsx": "c869e1d82b00f8f7734a44d757b1120d769e975a4a66f8551beac4c7dec08a9e",
     "src/ValidatedForm.tsx": "03dad64fd52aaed77ea414bab5699c3b31c692dc449620da9c216efa0ea57b2f",
-    "package.json": "ebde1f2be66d990a82e0a6d7ce7e7254193ed063f260f3cd063da4ea440a6cf9",
+    "package.json": "65ea669999a13b1599750de0da16506541a96fab5044941f10b1d10b8675894e",
     "consumer-map.json": "4bc0835017d4c673ce43312868456bb6f3fa18284e0137748f876ed3dc14c4b3"
   }
 }
